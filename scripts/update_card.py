@@ -129,7 +129,7 @@ def render(svg, values):
 
         def replace(match):
             width = len(match[2]) + len(unescape(match[4]))
-            text = fit(value, width - 2)  # always leave at least two dots
+            text = fit(value, width - 1)  # always leave at least one dot
             return match[1] + "." * (width - len(text)) + match[3] + escape(text, quote=False) + match[5]
 
         svg, count = cell.subn(replace, svg)
